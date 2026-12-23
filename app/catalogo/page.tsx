@@ -22,13 +22,13 @@ export default function CatalogoPage() {
         {/* 📥 BOTÓN DE DESCARGA PDF */}
         <div className="bg-white p-8 rounded-2xl shadow-md border border-zinc-200 flex flex-col items-center">
           <svg className="w-16 h-16 text-red-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-          <h2 className="text-2xl font-bold text-zinc-900 mb-2">Catálogo B2B 2026</h2>
+          <h2 className="text-2xl font-bold text-zinc-900 mb-2">Catálogo B2B 2027</h2>
           <p className="text-zinc-600 mb-6">Archivo PDF con medidas, modelos y especificaciones técnicas.</p>
           
           {/* OJO: Aquí le corregimos el nombre para que busque "catalogo.pdf" */}
           <a 
             href="/catalogo.pdf" 
-            download="Catalogo_MetalMadeas.pdf"
+            download="Catalogo_MetalMadeas_2027.pdf"
             className="rounded-md bg-yellow-400 px-8 py-4 font-bold text-blue-900 shadow-lg transition-transform hover:bg-yellow-500 hover:scale-105 flex items-center gap-2"
           >
             Descargar Catálogo (PDF)

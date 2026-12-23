@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import OfertasInicio from "./components/OfertasInicio";
 
 // 🧠 EL CEREBRO SEO OPTIMIZADO: Para Google Ads y Búsqueda Orgánica
 export const metadata: Metadata = {
@@ -93,6 +94,9 @@ export default function Home() {
         {/* Elemento de diseño de fondo */}
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-50 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/3 -z-10"></div>
       </section>
+
+      {/* 🎁 OFERTAS DE FIN DE AÑO (Catálogo 2027) */}
+      <OfertasInicio />
 
       {/* 🏭 2. LOS 4 PILARES DE AUTORIDAD (Volumen y Capacidad) */}
       <section className="py-16 bg-white border-b border-zinc-200">

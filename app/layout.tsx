@@ -4,6 +4,8 @@ import Navbar from "./components/Navbar";
 import { SpeedInsights } from "@vercel/speed-insights/next"; // <-- Medidor de velocidad de Vercel
 import { GoogleAnalytics } from '@next/third-parties/google'; // <-- 1. IMPORTAMOS ANALYTICS
 import { Analytics } from "@vercel/analytics/react"; // <-- IMPORTAMOS VERCEL WEB ANALYTICS
+import { BarraSaludo } from './components/Decoracion';
+import { obtenerTemporada } from './lib/temporada';
 import PagoSeguroFlotante from './components/PagoSeguroFlotante'; // <-- Tu nuevo componente
 
 // 🧠 AQUÍ ESTÁ LA LLAVE DE GOOGLE SEARCH CONSOLE
@@ -15,12 +17,18 @@ export const metadata: Metadata = {
   },
 };
 
+// Regenera las páginas cada hora para que la decoración de temporada siga el calendario
+export const revalidate = 3600;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const temporada = obtenerTemporada();
+
  return (
     <html lang="es">
       {/* Aplicamos el fondo gris plata metálico y blindamos contra el modo oscuro */}
       <body className="bg-zinc-200 text-zinc-900 antialiased">
-        <Navbar />
+        {temporada && <BarraSaludo temporada={temporada} />}
+        <Navbar temporada={temporada} />
 
         {/* 🧠 SEO TÉCNICO AVANZADO: Datos Estructurados para Google */}
         <script

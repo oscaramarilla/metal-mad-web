@@ -66,12 +66,6 @@ export default function PagoSeguroFlotante() {
               <FilaCopiable etiqueta="RUC" valor="80135751-9" />
             </div>
 
-            {/* Banco Ueno */}
-            <div className="bg-blue-950/20 p-3 rounded-lg border border-blue-500/30">
-              <p className="text-sm font-black text-blue-400 mb-2">🏦 Ueno Bank</p>
-              <FilaCopiable etiqueta="Cta. Ahorro" valor="20588348" />
-            </div>
-
             {/* Banco Interfisa */}
             <div className="bg-orange-950/20 p-3 rounded-lg border border-orange-500/30">
               <p className="text-sm font-black text-orange-400 mb-2">🏦 Banco Interfisa</p>
@@ -83,7 +77,7 @@ export default function PagoSeguroFlotante() {
           <div className="bg-red-950/40 border border-red-500/50 p-3 rounded-xl flex items-start gap-2">
             <span className="text-lg">⚠️</span>
             <p className="text-xs text-red-200 leading-tight">
-              Toca cualquier dato para copiarlo. Únicos medios oficiales autorizados.
+              Toca cualquier dato para copiarlo. Única cuenta oficial autorizada.
             </p>
           </div>
         </div>
