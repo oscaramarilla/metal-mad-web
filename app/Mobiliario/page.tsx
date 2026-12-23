@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { formatearGs, precioDe } from "../lib/ofertas";
 
 // 🧠 SEO DE AUTORIDAD B2B: Posicionándonos por encima de la competencia de madera
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export default function MobiliarioPage() {
       nombre: "Pupitre Iso ORIPLAST (Línea MEC)",
       badge: "El Nuevo Estándar",
       descripcion: "El favorito de las licitaciones. Asiento y respaldo inyectados en polipropileno de alto impacto. Cero mantenimiento, anti-astillas y resistente a la humedad. Estructura metálica reforzada con tratamiento epoxi.",
-      precio: "285.000",
+      precio: formatearGs(precioDe("pupitre-universitario")).replace("Gs. ", ""),
       imagen: "/productos/1.webp", // FOTOS REALES DE TU SHOWROOM
       waMsg: "Hola Metal Mad, quiero cotizar el Pupitre Iso Oriplast (Línea MEC)."
     },

@@ -44,6 +44,12 @@ export const divisiones: Division[] = [
   },
 ];
 
+export function precioDe(id: string) {
+  const oferta = divisiones.flatMap((division) => division.ofertas).find((o) => o.id === id);
+  if (!oferta) throw new Error(`No existe la oferta "${id}"`);
+  return oferta.precio;
+}
+
 export const ofertasDestacadas = divisiones
   .flatMap((division) => division.ofertas)
   .filter((oferta) => oferta.destacada);

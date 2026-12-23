@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatearGs, precioDe } from "../lib/ofertas";
 
 export default function MoviAulaPage() {
   // --- ESTADOS DE LA CALCULADORA ---
@@ -17,13 +18,15 @@ export default function MoviAulaPage() {
   const [mesaProfesor, setMesaProfesor] = useState(false);
 
   // --- MATRIZ DE PRECIOS ---
-  const precioEstrella = 285000;
-  const precioMesaProfesor = 850000;
+  // Los precios salen del Catálogo 2027 (app/lib/ofertas.ts)
+  const precioEstrella = precioDe("pupitre-universitario");
+  const precioMesaProfesor = precioDe("mesa-silla-profesor");
 
   // Matriz: [Inicial, 1er Ciclo, 2do Ciclo, 3er Ciclo]
-  const matrizPrecios = {
-    pro: [774000, 798000, 828000, 858000],
-    smart: [740000, 760000, 790000, 810000], // Valores estimados para Smart basados en tu Nivel Inicial
+  // null = sin precio en el catálogo, se cotiza por WhatsApp
+  const matrizPrecios: Record<typeof modelo, number[] | null> = {
+    pro: ["kit-inicial", "kit-primer-ciclo", "kit-segundo-ciclo", "kit-tercer-ciclo"].map(precioDe),
+    smart: null,
     basic: [390000, 410000, 430000, 440000],
   };
 
@@ -32,9 +35,10 @@ export default function MoviAulaPage() {
   const coloresMetalOpts = ["Gris", "Negro"];
 
   // --- LÓGICA DE CÁLCULO ---
-  const precioUnitario = linea === "estrella" ? precioEstrella : matrizPrecios[modelo][nivel];
-  const totalMobiliario = cantidad * precioUnitario;
-  const totalFinal = totalMobiliario + (mesaProfesor ? precioMesaProfesor : 0);
+  const precioUnitario = linea === "estrella" ? precioEstrella : matrizPrecios[modelo]?.[nivel] ?? null;
+  const totalMobiliario = precioUnitario === null ? null : cantidad * precioUnitario;
+  const totalFinal = totalMobiliario === null ? null : totalMobiliario + (mesaProfesor ? precioMesaProfesor : 0);
+  const mostrarMonto = (monto: number | null) => (monto === null ? "A cotizar" : formatearGs(monto));
 
   // --- GENERADOR DE WHATSAPP ---
   const generarTextoWhatsApp = () => {
@@ -48,7 +52,7 @@ export default function MoviAulaPage() {
     }
     texto += `*Cantidad:* ${cantidad} unidades\n`;
     if (mesaProfesor) texto += `*Extras:* Incluye 1 Conjunto para Profesor\n`;
-    texto += `\n*Inversión Total Estimada:* Gs. ${totalFinal.toLocaleString('es-PY')}\n\n`;
+    texto += `\n*Inversión Total Estimada:* ${mostrarMonto(totalFinal)}${totalFinal === null ? "" : " (sin IVA, retirando de la fábrica)"}\n\n`;
     texto += `Por favor, confírmenme plazos de entrega.`;
     
     return `https://wa.me/595982451828?text=${encodeURIComponent(texto)}`;
@@ -218,13 +222,13 @@ export default function MoviAulaPage() {
                   <div className="font-bold text-zinc-100">{cantidad}x {linea === "estrella" ? 'Pupitre Iso' : `Student ${modelo.toUpperCase()}`}</div>
                   {linea === "conjunto" && <div className="text-sm text-zinc-400">{nivelesNombres[nivel]}</div>}
                 </div>
-                <div className="font-bold text-right">Gs. {totalMobiliario.toLocaleString('es-PY')}</div>
+                <div className="font-bold text-right">{mostrarMonto(totalMobiliario)}</div>
               </div>
               
               {mesaProfesor && (
                 <div className="flex justify-between items-center border-b border-zinc-700 pb-4">
                   <div className="text-zinc-300">1x Conjunto Docente</div>
-                  <div className="font-bold">Gs. {precioMesaProfesor.toLocaleString('es-PY')}</div>
+                  <div className="font-bold">{formatearGs(precioMesaProfesor)}</div>
                 </div>
               )}
             </div>
@@ -232,8 +236,9 @@ export default function MoviAulaPage() {
             <div className="bg-black/30 p-6 rounded-2xl mb-8 border border-zinc-700 text-center">
               <div className="text-zinc-400 text-sm mb-2 uppercase tracking-widest font-bold">Inversión Total Estimada</div>
               <div className="text-4xl lg:text-5xl font-black text-yellow-400">
-                Gs. {totalFinal.toLocaleString('es-PY')}
+                {mostrarMonto(totalFinal)}
               </div>
+              {totalFinal !== null && <div className="text-zinc-400 text-sm mt-2">Sin IVA, retirando de la fábrica</div>}
             </div>
 
             <a 
@@ -252,7 +257,7 @@ export default function MoviAulaPage() {
             <div className="mt-6 border-t border-zinc-700 pt-6 text-xs text-zinc-400 space-y-2">
               <p className="flex items-center gap-2">⏱️ <strong>Tiempo de entrega:</strong> 25 días (hasta 300 unid.)</p>
               <p className="flex items-center gap-2">💰 <strong>Condiciones:</strong> 50% Anticipo / 50% Contra entrega</p>
-              <p className="flex items-center gap-2">🚚 <strong>Logística:</strong> Flete sin costo dentro de Asunción.</p>
+              <p className="flex items-center gap-2">🚚 <strong>Logística:</strong> Retiro de fábrica. El flete se cotiza aparte.</p>
             </div>
 
           </div>
